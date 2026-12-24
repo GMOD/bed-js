@@ -359,3 +359,13 @@ test('gdc cancer', () => {
   )
   expect(returnValue).toMatchSnapshot()
 })
+
+// splitting a CRLF file on '\n' leaves the '\r' on the last column
+test('a trailing carriage return is not part of the last column', () => {
+  const p = new BED()
+  expect(p.parseLine('chr1\t0\t10\tn\r').name).toBe('n')
+  expect(p.parseLine('chr1\t0\t10\tn\t0\t+\r').strand).toBe(1)
+  expect(
+    p.parseLine('chr1\t0\t10\tn\t0\t+\t0\t10\t0\t2\t4,4,\t0,6,\r').blockStarts,
+  ).toEqual([0, 6])
+})

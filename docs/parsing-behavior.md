@@ -9,6 +9,9 @@ coordinates and throws no error, so filter them out before calling `parseLine`.
 The parser splits a line only on tabs, although UCSC also allows spaces. To
 parse that form, split the line yourself and pass the array.
 
+A trailing `\r`, left by splitting a CRLF file on `\n`, is dropped from a string
+line. An array is taken as given.
+
 ## Values
 
 - **strand**: the parser converts `{+,-,.}` to `{1,-1,0}` and a numeric strand

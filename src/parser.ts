@@ -120,7 +120,10 @@ export default class BED {
 
   parseLine(line: string | string[], options: { uniqueId?: string } = {}) {
     const { uniqueId } = options
-    const fields = Array.isArray(line) ? line : line.split('\t')
+    // a CRLF file split on '\n' leaves a '\r' on the last column
+    const fields = Array.isArray(line)
+      ? line
+      : (line.endsWith('\r') ? line.slice(0, -1) : line).split('\t')
 
     const feature =
       this.attemptDefaultBed && !isBed12Like(fields)
