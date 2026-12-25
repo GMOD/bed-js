@@ -1,3 +1,34 @@
+## [3.0.0](https://github.com/GMOD/bed-js/compare/v2.3.3...v3.0.0) (2026-12-25)
+
+### Bug Fixes
+
+- Leave an empty coordinate unset on a line without a schema ([584ae5e](https://github.com/GMOD/bed-js/commit/584ae5edee85b473e5aecdcaf2eac74cf071ccb8))
+- A CRLF line kept the \r on its last column, giving strand 0 or an extra 0 block start ([1447a31](https://github.com/GMOD/bed-js/commit/1447a31ab6133b885b51595a3a0c4f03e8fb4e83))
+- Stop reading a bedMethyl row of coverage 1 as a BED12 ([783f897](https://github.com/GMOD/bed-js/commit/783f897318f006c88584b522fa652cab6f146bd6))
+- **BREAKING** Leave a '.' name, score or strand unset on a line without a schema ([19d63bc](https://github.com/GMOD/bed-js/commit/19d63bcebe5f4f7b3218ce95ead613e2670e8ca1))
+- Tell a gemBS bedMethyl row from a BED12, and read block sizes R wrote as 1e+05 ([78187f2](https://github.com/GMOD/bed-js/commit/78187f2546b70024c55a8587790862717bf1ccdd))
+
+### Chores
+
+- Drop the vitest benchmarks ([f2a5caf](https://github.com/GMOD/bed-js/commit/f2a5cafe8389474e7fe77490c446ee5ca88d3074))
+- Drop persisted checkout credentials and the publish job's cache ([8b78ea0](https://github.com/GMOD/bed-js/commit/8b78ea0e9e29c9ce6ab25cdafed5e9f7992e09f8))
+
+### Documentation
+
+- Drop CONTRIBUTING from the README docs list ([bcd026f](https://github.com/GMOD/bed-js/commit/bcd026f204dea1b8680b7056ce374a2779cd43f0))
+- Trusted publishing adds provenance without a --provenance flag ([b7a8b85](https://github.com/GMOD/bed-js/commit/b7a8b8500bc80d5c4d579acea70627a74de8420b))
+- Npm trust needs --allow-publish and npm 11.15 ([30a05aa](https://github.com/GMOD/bed-js/commit/30a05aa72766fef8f1eafd495700dc3c7cb41676))
+- **BREAKING** An autoSql, type or columnNames no longer drops the columns past its end ([55abf78](https://github.com/GMOD/bed-js/commit/55abf78f4d0b524be02112911a6fe996d3eda0e5))
+
+### Features
+
+- Keep the columns past the end of an autoSql, type or columnNames ([a3d9965](https://github.com/GMOD/bed-js/commit/a3d9965cb73c28ca413408c6c8c626dbac496ab6))
+- **BREAKING** Read a header's start and end columns as numbers ([f0aec36](https://github.com/GMOD/bed-js/commit/f0aec364e8828cce93660c2536e16b0c309a8558))
+
+### Other Changes
+
+- Bump deps, drop unused dev deps and stale ignores ([bbcf9cd](https://github.com/GMOD/bed-js/commit/bbcf9cde9790619f229a7ebe695ac5d1f004c1aa))
+
 ## [2.3.3](https://github.com/GMOD/bed-js/compare/v2.3.2...v2.3.3) (2026-10-14)
 
 ### Bug Fixes
