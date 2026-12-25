@@ -29,13 +29,21 @@ function decodeChrom(chrom: string) {
     : chrom
 }
 
+// whole numbers only: a bedMethyl row of coverage 1 has a 1 in column 10 and a
+// percentage, "100.00", in column 11
+const blockSizeList = /^[\d,\s]*$/
+
 // column 10 is a count matching the number of block sizes in column 11
 function isBed12Like(fields: string[]) {
   if (fields.length < 12) {
     return false
   }
   const blockCount = Number.parseInt(fields[9]!, 10)
-  return !Number.isNaN(blockCount) && countListItems(fields[10]!) === blockCount
+  return (
+    !Number.isNaN(blockCount) &&
+    blockSizeList.test(fields[10]!) &&
+    countListItems(fields[10]!) === blockCount
+  )
 }
 
 function parseColumn(rawColumn: string, field: DetectedField) {

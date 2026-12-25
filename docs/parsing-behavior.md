@@ -32,9 +32,10 @@ line. An array is taken as given.
 
 `new BED()` names columns from the standard BED schema, and applies every name
 only to a line that looks like BED12: twelve or more columns, where column 10 is
-a count matching the number of block sizes in column 11. Any other line is a BED
-of unknown width, where column 7 is as likely to be some annotation as
-`thickStart`, so the parser names only the columns it can be sure of:
+a count matching the number of block sizes in column 11, all whole numbers. Any
+other line is a BED of unknown width, where column 7 is as likely to be some
+annotation as `thickStart`, so the parser names only the columns it can be sure
+of:
 
 ```js
 new BED().parseLine('chr1\t0\t100\tfoo\t50\t+\textra1\textra2')

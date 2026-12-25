@@ -45,6 +45,19 @@ test('BED12 plus extra columns', () => {
   expect(f.field13).toEqual('bar')
 })
 
+test('a bedMethyl row is not a BED12, whatever its coverage', () => {
+  const p = new BED()
+  const row = (coverage: string, percent: string) =>
+    `chr1\t10\t11\tm\t${coverage}\t+\t10\t11\t255,0,0\t${coverage}\t${percent}\t1\t0\t0\t0\t0\t0\t0`
+  expect(p.parseLine(row('1', '100.00'))).toMatchObject({
+    field9: '1',
+    field10: '100.00',
+  })
+  expect(Object.keys(p.parseLine(row('1', '100.00')))).toEqual(
+    Object.keys(p.parseLine(row('2', '50.00'))),
+  )
+})
+
 // an empty column is missing data, not a zero
 test('empty numeric column is left unset', () => {
   const p = new BED({ type: 'bigNarrowPeak' })
