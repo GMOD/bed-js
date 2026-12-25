@@ -16,7 +16,8 @@ line. An array is taken as given.
 
 - **strand**: the parser converts `{+,-,.}` to `{1,-1,0}` and a numeric strand
   to its sign, and sets `0` even when the schema has no strand field.
-- **`.`**: the parser leaves the field unset.
+- **`.`**: the parser leaves the field unset, except in an
+  [extra column](#extra-columns), which is kept as written.
 - **An empty or whitespace-only numeric column**: the parser leaves the field
   unset, so a missing value never reads as `0`. An empty string column stays
   `''`.
@@ -58,3 +59,7 @@ The parser keeps the columns past the end of its schema under their column
 number, whether the schema is the default, an `autoSql`, a `type` or
 `columnNames`: `field12`, `field13` and so on for a BED12+n line. A schema that
 itself names a field `field12` keeps that field, and the extra column drops.
+
+Extra columns are strings, exactly as the line has them, so a `.` stays `.` and
+a line ending in a tab gives an empty one. Before version 3, only the default
+schema kept them.
