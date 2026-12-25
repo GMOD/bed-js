@@ -46,8 +46,8 @@ new BED().parseLine('chr1\t0\t100\tfoo\t50\t+\textra1\textra2')
 Columns 1-4 are `chrom`, `chromStart`, `chromEnd`, `name`. Column 5 is `score`
 if it parses as a number, column 6 is `strand` if it is `+` or `-`, and
 everything else keeps its column number as `fieldN` (zero-based, so column 7 is
-`field6`). On this path `.` stays a literal value rather than counting as
-missing.
+`field6`). A `.` in columns 4-6 leaves the field unset, and stays a literal
+value from column 7 on.
 
 With an `autoSql`, `type` or `columnNames`, the parser skips this guessing and
 applies the schema to lines of any length.

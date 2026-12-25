@@ -8,7 +8,6 @@ exports[`BED weird 1`] = `
   "field5": "SRHB01000779.1",
   "field6": "24831980",
   "field7": "D",
-  "name": ".",
   "score": 96.44058642,
   "strand": 0,
 }
@@ -59,8 +58,6 @@ exports[`BED6 3`] = `
   "chrom": "cotigA",
   "chromEnd": 10884,
   "chromStart": 10875,
-  "field4": ".",
-  "field5": ".",
   "name": "test2",
   "strand": 0,
 }

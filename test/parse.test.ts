@@ -211,6 +211,16 @@ test('BED6', () => {
   expect(f3.strand).toEqual(0)
 })
 
+test("a '.' in columns 4-6 of a non-BED12 line is missing, and past them is kept", () => {
+  expect(new BED().parseLine('chr1\t0\t10\t.\t.\t.\t.')).toEqual({
+    chrom: 'chr1',
+    chromStart: 0,
+    chromEnd: 10,
+    field6: '.',
+    strand: 0,
+  })
+})
+
 test('column 5 of a non-BED12 line is a score only when it is a number', () => {
   const p = new BED()
   expect(p.parseLine('chr1\t0\t10\tn\t5abc').field4).toEqual('5abc')

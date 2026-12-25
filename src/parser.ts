@@ -79,17 +79,18 @@ function setCoordinate(feature: Feature, key: string, raw: string | undefined) {
 
 // columns whose meaning we can only guess at, for a line that doesn't look
 // like BED12: score and strand are recognized by their contents, everything
-// else keeps its column number
+// else keeps its column number. A '.' in name, score or strand is missing data
 function parseGuessedBed(fields: string[]) {
   const feature: Feature = {}
   feature.chrom = fields[0]!
   setCoordinate(feature, 'chromStart', fields[1])
   setCoordinate(feature, 'chromEnd', fields[2])
-  if (fields[3] !== undefined) {
-    feature.name = fields[3]
+  const field3 = fields[3]
+  if (field3 !== undefined && field3 !== '.') {
+    feature.name = field3
   }
   const field4 = fields[4]
-  if (field4 !== undefined) {
+  if (field4 !== undefined && field4 !== '.') {
     const asNum = field4.trim() === '' ? Number.NaN : toNumber(field4)
     if (Number.isNaN(asNum)) {
       feature.field4 = field4
@@ -98,7 +99,7 @@ function parseGuessedBed(fields: string[]) {
     }
   }
   const field5 = fields[5]
-  if (field5 !== undefined) {
+  if (field5 !== undefined && field5 !== '.') {
     feature[field5 === '+' || field5 === '-' ? 'strand' : 'field5'] = field5
   }
   for (let i = 6; i < fields.length; i++) {
