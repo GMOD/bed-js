@@ -45,6 +45,38 @@ test('BED12 plus extra columns', () => {
   expect(f.field13).toEqual('bar')
 })
 
+test('columns past the end of any schema are kept by number', () => {
+  const line = 'chr1\t0\t10\tn\tx\ty'
+  const autoSql =
+    'table t\n"t"\n(\nstring chrom; "c"\nuint chromStart; "s"\nuint chromEnd; "e"\n)'
+  const columnNames = ['chrom', 'chromStart', 'chromEnd']
+  for (const opts of [{ autoSql }, { columnNames }]) {
+    expect(new BED(opts).parseLine(line)).toEqual({
+      chrom: 'chr1',
+      chromStart: 0,
+      chromEnd: 10,
+      field3: 'n',
+      field4: 'x',
+      field5: 'y',
+      strand: 0,
+    })
+  }
+  expect(
+    new BED({ type: 'bigNarrowPeak' }).parseLine(
+      'chr1\t0\t10\tn\t0\t.\t1\t2\t3\t4\textra',
+    ).field10,
+  ).toEqual('extra')
+})
+
+test('a column past the end does not replace one the schema names', () => {
+  const p = new BED({ columnNames: ['chrom', 'field2'] })
+  expect(p.parseLine('chr1\tdeclared\tpast')).toEqual({
+    chrom: 'chr1',
+    field2: 'declared',
+    strand: 0,
+  })
+})
+
 test('a bedMethyl row is not a BED12, whatever its coverage', () => {
   const p = new BED()
   const row = (coverage: string, percent: string) =>

@@ -112,6 +112,9 @@ export default class BED {
 
   private readonly attemptDefaultBed: boolean
 
+  // the schema's own names of the form an extra column gets, usually none
+  private readonly numberedNames: string[]
+
   constructor(
     opts: { autoSql?: string; type?: string; columnNames?: string[] } = {},
   ) {
@@ -124,6 +127,9 @@ export default class BED {
           ? schemaFromColumnNames(columnNames)
           : getBuiltinSchema(type ?? 'defaultBedSchema'),
     )
+    this.numberedNames = this.autoSql.fields
+      .map(f => f.name)
+      .filter(name => /^field\d+$/.test(name))
   }
 
   parseLine(line: string | string[], options: { uniqueId?: string } = {}) {
@@ -164,11 +170,12 @@ export default class BED {
         }
       }
     }
-    // BED12+n: the schema stops at column 12 but the trailing columns are
-    // still data, so keep them the way the guessed-BED path names its own
-    if (this.attemptDefaultBed) {
-      for (let index = schemaFields.length; index < fields.length; index++) {
-        feature['field' + index] = fields[index]!
+    // columns past the schema's end are still data, so keep them the way the
+    // guessed-BED path names its own, unless the schema uses that name itself
+    for (let index = schemaFields.length; index < fields.length; index++) {
+      const name = 'field' + index
+      if (!this.numberedNames.includes(name)) {
+        feature[name] = fields[index]!
       }
     }
     return feature

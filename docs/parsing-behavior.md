@@ -54,6 +54,7 @@ applies the schema to lines of any length.
 
 ## Extra columns
 
-With the default schema, the parser names the columns past the twelfth of a
-BED12+n line `field12`, `field13`, and so on. A supplied autoSql or
-`columnNames` counts as the complete layout, so anything past its end drops.
+The parser keeps the columns past the end of its schema under their column
+number, whether the schema is the default, an `autoSql`, a `type` or
+`columnNames`: `field12`, `field13` and so on for a BED12+n line. A schema that
+itself names a field `field12` keeps that field, and the extra column drops.

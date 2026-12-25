@@ -18,8 +18,8 @@ const p = new BED({ autoSql })
 p.parseLine(line)
 ```
 
-The parser treats the autoSql as the whole layout, so it drops columns past the
-last field instead of returning them as extras.
+Columns past the last field come back as
+[extras](parsing-behavior.md#extra-columns), named by column number.
 
 ## A builtin type
 
@@ -72,8 +72,7 @@ p.parseLine('chr1\t0\t100\t1e-4')
 ```
 
 The parser matches those names against the standard BED and bigGenePred columns,
-with BED winning where the two disagree. Like a supplied autoSql, the list is
-the whole layout.
+with BED winning where the two disagree.
 
 ## No schema
 
