@@ -90,6 +90,21 @@ test('a bedMethyl row is not a BED12, whatever its coverage', () => {
   )
 })
 
+test('a gemBS bedMethyl row, with a whole-number percentage, is not a BED12', () => {
+  const f = new BED().parseLine(
+    'chr1\t173157\t173158\t"1"\t1\t+\t173157\t173158\t255,0,0\t1\t100\tCG\tCA\t2',
+  )
+  expect(f).toMatchObject({ field9: '1', field10: '100', field11: 'CG' })
+})
+
+test('a BED12 whose sizes R wrote with an exponent is a BED12', () => {
+  const f = new BED().parseLine(
+    'chr1\t1000\t301000\tg\t0\t+\t1000\t301000\t0\t2\t1e+05,1e+05\t0,2e+05',
+  )
+  expect(f.blockSizes).toEqual([100_000, 100_000])
+  expect(f.blockStarts).toEqual([0, 200_000])
+})
+
 // an empty column is missing data, not a zero
 test('empty numeric column is left unset', () => {
   const p = new BED({ type: 'bigNarrowPeak' })

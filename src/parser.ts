@@ -29,11 +29,13 @@ function decodeChrom(chrom: string) {
     : chrom
 }
 
-// whole numbers only: a bedMethyl row of coverage 1 has a 1 in column 10 and a
-// percentage, "100.00", in column 11
-const blockSizeList = /^[\d,\s]*$/
+// no decimal point, but an exponent: R writes 100000 as 1e+05
+const wholeNumberList = /^[\d,\se+]*$/
 
-// column 10 is a count matching the number of block sizes in column 11
+// column 10 is a count matching the number of block sizes in column 11. A
+// bedMethyl row of coverage 1 matches too, with its percent modified as the one
+// size, so columns 11 and 12 must also be lists of whole numbers: modkit writes
+// "100.00" in the first, and gemBS a genotype, "CG", in the second
 function isBed12Like(fields: string[]) {
   if (fields.length < 12) {
     return false
@@ -41,7 +43,8 @@ function isBed12Like(fields: string[]) {
   const blockCount = Number.parseInt(fields[9]!, 10)
   return (
     !Number.isNaN(blockCount) &&
-    blockSizeList.test(fields[10]!) &&
+    wholeNumberList.test(fields[10]!) &&
+    wholeNumberList.test(fields[11]!) &&
     countListItems(fields[10]!) === blockCount
   )
 }
