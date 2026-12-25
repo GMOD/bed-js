@@ -72,7 +72,8 @@ p.parseLine('chr1\t0\t100\t1e-4')
 ```
 
 The parser matches those names against the standard BED and bigGenePred columns,
-with BED winning where the two disagree.
+with BED winning where the two disagree. `start` and `end` are numeric too, and
+keep their names.
 
 ## No schema
 

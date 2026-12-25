@@ -161,8 +161,8 @@ test('columnNames of a non-BED layout', () => {
   const p = new BED({ columnNames: ['chr', 'start', 'end', 'coverage'] })
   expect(p.parseLine('chr1\t10\t100\t5')).toEqual({
     chr: 'chr1',
-    start: '10',
-    end: '100',
+    start: 10,
+    end: 100,
     coverage: '5',
     strand: 0,
   })

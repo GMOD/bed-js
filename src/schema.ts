@@ -38,13 +38,21 @@ export type AutoSqlSchema = ReturnType<typeof detectTypes>
 
 const cache = new Map<string, AutoSqlPreSchema>()
 
+// what a header calls the coordinates when it does not use UCSC's names
+const coordinateAliases = ['start', 'end']
+
 let columnTypes: Map<string, AutoSqlField> | undefined
 
 // a BED file with a header line names its columns but says nothing about their
 // types, so the types come from the standard columns of the same name
 function getColumnTypes() {
   if (!columnTypes) {
-    columnTypes = new Map()
+    columnTypes = new Map(
+      coordinateAliases.map(name => [
+        name,
+        { name, type: 'uint', comment: '' },
+      ]),
+    )
     // defaultBedSchema last, so its types win where the two disagree
     for (const type of ['bigGenePred', 'defaultBedSchema']) {
       for (const field of getBuiltinSchema(type).fields) {
